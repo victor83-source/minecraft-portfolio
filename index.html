@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft Mod Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .fade-in { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+    .fade-in.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-gray-950 text-white font-sans">  <!-- Navbar -->  <nav class="flex justify-between items-center p-6 border-b border-gray-800 sticky top-0 bg-gray-950 z-50">
+    <h1 class="text-xl font-bold">AceMods</h1>
+    <div class="space-x-6 text-sm">
+      <a href="#projects" class="hover:text-green-400">Projects</a>
+      <a href="#pricing" class="hover:text-green-400">Pricing</a>
+      <a href="#testimonials" class="hover:text-green-400">Reviews</a>
+      <a href="#quote" class="hover:text-green-400">Get Quote</a>
+    </div>
+  </nav>  <!-- Hero -->  <section class="text-center py-24 px-6 fade-in">
+    <h2 class="text-5xl md:text-7xl font-bold mb-6">Custom Minecraft Development</h2>
+    <p class="text-gray-400 max-w-xl mx-auto text-lg">
+      Mods, plugins, and unique gameplay systems that keep players engaged and servers growing.
+    </p>
+  </section>  <!-- Projects -->  <section id="projects" class="py-20 px-6 max-w-6xl mx-auto fade-in">
+    <h3 class="text-3xl font-bold mb-10">Live Project Previews</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-gray-900 rounded-2xl p-4 hover:scale-105 transition">
+        <iframe class="rounded-xl mb-4 w-full h-48" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+        <h4 class="text-xl font-semibold">RPG System</h4>
+      </div>
+      <div class="bg-gray-900 rounded-2xl p-4 hover:scale-105 transition">
+        <iframe class="rounded-xl mb-4 w-full h-48" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+        <h4 class="text-xl font-semibold">Skyblock</h4>
+      </div>
+      <div class="bg-gray-900 rounded-2xl p-4 hover:scale-105 transition">
+        <iframe class="rounded-xl mb-4 w-full h-48" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+        <h4 class="text-xl font-semibold">Custom Mobs</h4>
+      </div>
+    </div>
+  </section>  <!-- Pricing -->  <section id="pricing" class="py-20 px-6 max-w-6xl mx-auto fade-in">
+    <h3 class="text-3xl font-bold mb-10">Pricing</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-gray-900 p-6 rounded-2xl">
+        <h4>Basic</h4>
+        <p class="text-2xl">$50</p>
+      </div>
+      <div class="bg-gray-900 p-6 rounded-2xl border-2 border-green-500">
+        <h4>Standard</h4>
+        <p class="text-2xl">$150</p>
+      </div>
+      <div class="bg-gray-900 p-6 rounded-2xl">
+        <h4>Premium</h4>
+        <p class="text-2xl">$300+</p>
+      </div>
+    </div>
+  </section>  <!-- Testimonials -->  <section id="testimonials" class="py-20 px-6 text-center fade-in">
+    <h3 class="text-3xl font-bold mb-10">Client Reviews</h3>
+    <p class="text-gray-400">"My server blew up after his mod!"</p>
+  </section>  <!-- Quote Form (filters serious clients) -->  <section id="quote" class="py-20 px-6 max-w-3xl mx-auto fade-in">
+    <h3 class="text-3xl font-bold mb-6 text-center">Request a Quote</h3><form class="space-y-6" onsubmit="return validateForm()">
+  <input type="text" placeholder="Your Name" required class="w-full p-3 rounded-xl bg-gray-900 border border-gray-700" />
+
+  <input type="email" placeholder="Email" required class="w-full p-3 rounded-xl bg-gray-900 border border-gray-700" />
+
+  <select required class="w-full p-3 rounded-xl bg-gray-900 border border-gray-700">
+    <option value="">Project Budget</option>
+    <option>Under $50 (Not accepted)</option>
+    <option>$70 - $150</option>
+    <option>$150 - $300</option>
+    <option>$300+</option>
+  </select>
+
+  <textarea placeholder="Describe your project in detail..." required class="w-full p-3 rounded-xl bg-gray-900 border border-gray-700"></textarea>
+
+  <button class="bg-green-500 px-6 py-3 rounded-xl text-black font-semibold hover:bg-green-400">Submit Request</button>
+</form>
+
+  </section>  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    function validateForm() {
+      const budget = document.querySelector('select').value;
+      if (budget === "Under $50 (Not accepted)") {
+        alert("Minimum project budget is $50. Serious inquiries only.");
+        return false;
+      }
+      alert("Request submitted successfully!");
+      return true;
+    }
+  </script></body>
+</html>
